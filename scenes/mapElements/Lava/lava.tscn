@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://brl2utfgvx8kq"]
+
+[ext_resource type="Script" uid="uid://7c648iytn1ak" path="res://scenes/mapElements/Lava/lava.gd" id="1_gil3p"]
+[ext_resource type="Texture2D" uid="uid://b8e8hdm5iwq5c" path="res://assets/map/foreground_/foreground_.png" id="2_jefjt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duv81"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b4v3"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1ofx"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgglk"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a48en"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkwmy"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ciaik"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nh2w"]
+atlas = ExtResource("2_jefjt")
+region = Rect2(112, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1o20d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_duv81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0b4v3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1ofx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgglk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a48en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkwmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ciaik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nh2w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmod3"]
+size = Vector2(16, 7)
+
+[node name="Lava" type="Area2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_gil3p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1o20d")
+autoplay = "default"
+frame_progress = 0.24899
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_cmod3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

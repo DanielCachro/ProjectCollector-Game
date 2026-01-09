@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cl4kioe6evn7o"
+path="res://.godot/imported/ElyOtto - SugarCrash! (Bemax Dance Remix).wav-e1d19db24024f574f5db4c3886844b83.sample"
+
+[deps]
+
+source_file="res://assets/sounds/music/ElyOtto - SugarCrash! (Bemax Dance Remix).wav"
+dest_files=["res://.godot/imported/ElyOtto - SugarCrash! (Bemax Dance Remix).wav-e1d19db24024f574f5db4c3886844b83.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

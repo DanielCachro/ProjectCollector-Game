@@ -1,0 +1,89 @@
+[gd_scene load_steps=15 format=3 uid="uid://bimnu6ago4juo"]
+
+[ext_resource type="Script" uid="uid://4flkkbxr82nd" path="res://scenes/enemies/Cactus/cactus.gd" id="1_3uwn4"]
+[ext_resource type="Texture2D" uid="uid://b1ncr8x1kif33" path="res://assets/enemies/Cactus/Cactus_1/Cactus_1.png" id="1_fy5iu"]
+[ext_resource type="PackedScene" uid="uid://ck0gc1fd3uf64" path="res://scenes/enemies/Mushroom/mushroom.tscn" id="2_iiia4"]
+[ext_resource type="AudioStream" uid="uid://7glffpp8jybf" path="res://assets/sounds/effects/385046__mortisblack__damage.ogg" id="3_t8fcr"]
+[ext_resource type="AudioStream" uid="uid://das1lujadjbx3" path="res://assets/sounds/effects/zapsplat_multimedia_game_sound_classic_arcade_negative_lose_life_die_etc_113889.mp3" id="4_xnkkd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uwn4"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(72, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiia4"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(96, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17ax"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(120, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8fcr"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(144, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnkkd"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(168, 72, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1an2p"]
+atlas = ExtResource("1_fy5iu")
+region = Rect2(192, 72, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nkr4b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uwn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiia4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8fcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnkkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1an2p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kro73"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1q2x0"]
+radius = 4.0
+
+[node name="Mushroom" type="CharacterBody2D"]
+collision_layer = 8
+script = ExtResource("1_3uwn4")
+spawn_on_dead = ExtResource("2_iiia4")
+sfx_hit = ExtResource("3_t8fcr")
+sfx_death = ExtResource("4_xnkkd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nkr4b")
+autoplay = "default"
+frame_progress = 0.07257855
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_kro73")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_1q2x0")
+debug_color = Color(0.7174903, 0.145275, 0.33754662, 0.41960785)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

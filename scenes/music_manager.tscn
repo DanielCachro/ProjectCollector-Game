@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://caid71ryf44ix"]
+
+[ext_resource type="Script" uid="uid://cgw1hh7w8ejpo" path="res://scenes/music_manager.gd" id="1_bhb8d"]
+[ext_resource type="AudioStream" uid="uid://b1wioxgnb5bnh" path="res://assets/sounds/music/calm_music.mp3" id="2_vnq4w"]
+[ext_resource type="AudioStream" uid="uid://oruebu12uo2t" path="res://assets/sounds/music/boss_battle.ogg" id="3_jd6i5"]
+
+[node name="MusicManager" type="Node"]
+script = ExtResource("1_bhb8d")
+
+[node name="CalmMusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_vnq4w")
+volume_db = -20.0
+autoplay = true
+
+[node name="BossMusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jd6i5")
+volume_db = -20.0

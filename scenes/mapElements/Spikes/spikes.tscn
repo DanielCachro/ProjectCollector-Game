@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cf8h3ooq5cxsi"]
+
+[ext_resource type="Script" uid="uid://cdihb4tcd6wjf" path="res://scenes/mapElements/Spikes/spikes.gd" id="1_nrdsm"]
+[ext_resource type="Texture2D" uid="uid://d4jauncijx2hc" path="res://assets/map/objects_/staticObjects_.png" id="2_8fhau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ds4fp"]
+size = Vector2(12, 4)
+
+[node name="Spikes" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_nrdsm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_8fhau")
+region_enabled = true
+region_rect = Rect2(49.012943, 122.98383, 13.959164, 5.004715)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ds4fp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

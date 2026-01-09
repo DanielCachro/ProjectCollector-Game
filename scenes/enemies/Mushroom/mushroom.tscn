@@ -1,0 +1,76 @@
+[gd_scene load_steps=13 format=3 uid="uid://ck0gc1fd3uf64"]
+
+[ext_resource type="Script" uid="uid://de1gscq4i1rv" path="res://scenes/enemies/Mushroom/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="PackedScene" uid="uid://cngw4by5p6mb3" path="res://scenes/collectibles/Coin/Heart/heart.tscn" id="2_6c3h1"]
+[ext_resource type="AudioStream" uid="uid://7glffpp8jybf" path="res://assets/sounds/effects/385046__mortisblack__damage.ogg" id="3_f4pa7"]
+[ext_resource type="Texture2D" uid="uid://cxooebvbr6v7l" path="res://assets/enemies/Mushroom/Mushroom_4/Mushroom_4.png" id="3_qxrkd"]
+[ext_resource type="AudioStream" uid="uid://das1lujadjbx3" path="res://assets/sounds/effects/zapsplat_multimedia_game_sound_classic_arcade_negative_lose_life_die_etc_113889.mp3" id="4_jekqn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c3h1"]
+atlas = ExtResource("3_qxrkd")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4pa7"]
+atlas = ExtResource("3_qxrkd")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jekqn"]
+atlas = ExtResource("3_qxrkd")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rddh"]
+atlas = ExtResource("3_qxrkd")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nkr4b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c3h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4pa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jekqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rddh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kro73"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1q2x0"]
+radius = 4.0
+
+[node name="Mushroom" type="CharacterBody2D"]
+collision_layer = 8
+script = ExtResource("1_0bdi0")
+spawn_on_dead = ExtResource("2_6c3h1")
+sfx_hit = ExtResource("3_f4pa7")
+sfx_death = ExtResource("4_jekqn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_nkr4b")
+autoplay = "default"
+frame_progress = 0.7065034
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_kro73")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_1q2x0")
+debug_color = Color(0.7174903, 0.145275, 0.33754662, 0.41960785)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

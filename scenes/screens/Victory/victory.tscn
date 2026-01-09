@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnr7s4k2nv773"]
+
+[ext_resource type="Script" uid="uid://epww4hts3sh2" path="res://scenes/screens/Victory/victory.gd" id="1_g6lwx"]
+[ext_resource type="FontFile" uid="uid://cs2md2k7xgx7f" path="res://assets/fonts/PixelOperator8.ttf" id="2_5hn41"]
+[ext_resource type="FontFile" uid="uid://cwk47pxw5w0xs" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_n2k88"]
+[ext_resource type="StyleBox" uid="uid://c0dupvs8y6ut2" path="res://styles/button.tres" id="4_eaoty"]
+[ext_resource type="StyleBox" uid="uid://8gt4bjadfy3q" path="res://styles/button_hover.tres" id="5_04qlw"]
+
+[node name="Victory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g6lwx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -33.0
+offset_right = 76.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5hn41")
+text = "You have won!"
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_n2k88")
+theme_override_styles/normal = ExtResource("4_eaoty")
+theme_override_styles/hover = ExtResource("5_04qlw")
+text = "Play Again"
+
+[node name="MenuButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_n2k88")
+theme_override_styles/normal = ExtResource("4_eaoty")
+theme_override_styles/hover = ExtResource("5_04qlw")
+text = "Main Menu"
+
+[connection signal="pressed" from="VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]

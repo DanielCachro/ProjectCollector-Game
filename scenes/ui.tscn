@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://2umfuqgi0ow1"]
+
+[ext_resource type="Script" uid="uid://brth5jhlgihon" path="res://scenes/ui.gd" id="1_yev5y"]
+[ext_resource type="Texture2D" uid="uid://dl6104hqsfrb1" path="res://assets/UI/Live Bar 5.png" id="2_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://chhphxk3v4mq2" path="res://assets/UI/Small Heart Idle (18x14).png" id="3_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://gmdhmv30qhby" path="res://assets/UI/glitch healthbar.png" id="4_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://w8p44jo6whck" path="res://assets/UI/glitch healthbar bar.png" id="5_8dubc"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_yev5y")
+
+[node name="LiveBar" type="TextureRect" parent="UI"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 197.0
+offset_bottom = 100.0
+texture = ExtResource("2_gdt2y")
+
+[node name="Heart1" type="Sprite2D" parent="UI/LiveBar"]
+position = Vector2(46, 41.000004)
+scale = Vector2(1.8437502, 2.0267859)
+texture = ExtResource("3_wm3ai")
+region_enabled = true
+region_rect = Rect2(2.9632797, 0, 16.025837, 14)
+
+[node name="Heart2" type="Sprite2D" parent="UI/LiveBar"]
+position = Vector2(67.124146, 41)
+scale = Vector2(1.7655183, 2.0424557)
+texture = ExtResource("3_wm3ai")
+region_enabled = true
+region_rect = Rect2(2.9632797, 0, 16.025837, 14)
+
+[node name="Heart3" type="Sprite2D" parent="UI/LiveBar"]
+position = Vector2(88.1609, 41)
+scale = Vector2(1.8951125, 2.0582466)
+texture = ExtResource("3_wm3ai")
+region_enabled = true
+region_rect = Rect2(2.9632797, 0, 16.025837, 14)
+
+[node name="Heart4" type="Sprite2D" parent="UI/LiveBar"]
+position = Vector2(108.99999, 41.12022)
+scale = Vector2(1.8750004, 1.9828255)
+texture = ExtResource("3_wm3ai")
+region_enabled = true
+region_rect = Rect2(2.9632797, 0, 16.025837, 14)
+
+[node name="Heart5" type="Sprite2D" parent="UI/LiveBar"]
+position = Vector2(129, 41)
+scale = Vector2(1.7500005, 1.9999998)
+texture = ExtResource("3_wm3ai")
+region_enabled = true
+region_rect = Rect2(2.9632797, 0, 16.025837, 14)
+
+[node name="BossHealthContainer" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="UI/BossHealthContainer"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -321.5625
+offset_top = -147.0
+offset_right = 321.5625
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_wm3ai")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UI/BossHealthContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -78.0
+offset_right = 301.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("5_8dubc")

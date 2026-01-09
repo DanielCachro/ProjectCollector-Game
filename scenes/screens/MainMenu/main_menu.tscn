@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://cpqf3benusshr"]
+
+[ext_resource type="Script" uid="uid://d0y1kelan8ad3" path="res://scenes/screens/MainMenu/main_menu.gd" id="1_06t4h"]
+[ext_resource type="StyleBox" uid="uid://c0dupvs8y6ut2" path="res://styles/button.tres" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://cwk47pxw5w0xs" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_wu84c"]
+[ext_resource type="StyleBox" uid="uid://8gt4bjadfy3q" path="res://styles/button_hover.tres" id="3_wu84c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.7040844, 0.15320408, 0.15287182, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.82627416, 0.06460232, 0.064840056, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -33.0
+offset_right = 76.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wu84c")
+theme_override_styles/normal = ExtResource("2_bqqt6")
+theme_override_styles/hover = ExtResource("3_wu84c")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wu84c")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

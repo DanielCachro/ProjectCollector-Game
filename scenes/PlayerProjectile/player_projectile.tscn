@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ja6sug6adm5r"]
+
+[ext_resource type="Texture2D" uid="uid://b8va6incppj0p" path="res://assets/map/Cannon Ball.png" id="1_lqp5n"]
+[ext_resource type="Script" uid="uid://pmw8m7r0wjcq" path="res://scenes/PlayerProjectile/player_projectile.gd" id="1_oxij3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oxij3"]
+radius = 5.0
+
+[node name="PlayerProjectile" type="Area2D"]
+script = ExtResource("1_oxij3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.06, 0.06, 0.06, 1)
+position = Vector2(0, -2.3841858e-07)
+scale = Vector2(0.77272725, 0.75)
+texture = ExtResource("1_lqp5n")
+region_enabled = true
+region_rect = Rect2(22.702293, 12.857709, 12.446011, 12.412456)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_oxij3")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
